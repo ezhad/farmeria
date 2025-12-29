@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { CalendarDate } from '@internationalized/date';
-import ListOfCards from '@/components/ListOfCards.vue';
-import AppLayout from '@/layouts/AppLayout.vue';
-import { Calendar } from '@/components/ui/calendar';
 import PlaceholderPattern from '@/components/PlaceholderPattern.vue';
-import { Head } from '@inertiajs/vue3';
-import type { BreadcrumbItem } from '@/types';
+import { Calendar } from '@/components/ui/calendar';
+import AppLayout from '@/layouts/AppLayout.vue';
 import { livestockSchedule } from '@/routes';
+import type { BreadcrumbItem } from '@/types';
+import { Head } from '@inertiajs/vue3';
+import { CalendarDate } from '@internationalized/date';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {

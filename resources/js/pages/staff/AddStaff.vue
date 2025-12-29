@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import PlaceholderPattern from '@/components/PlaceholderPattern.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { Head } from '@inertiajs/vue3';
+import { addStaff } from '@/routes';
 import type { BreadcrumbItem } from '@/types';
-import { addStaff, staff } from '@/routes';
+import { Head } from '@inertiajs/vue3';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
