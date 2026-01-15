@@ -1,87 +1,114 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-
-interface Item {
-    id: number;
+interface Props {
+    image?: string;
     title: string;
-    description: string;
+    total: string;
+    males?: string;
+    females?: string;
+    juvenile?: string;
+    adult?: string;
 }
 
-// Example Data
-const items = ref<Item[]>([
-    { id: 1, title: 'Sample Crop', description: 'This is a test crop item.' },
-    {
-        id: 2,
-        title: 'Sample Livestock',
-        description: 'This is a livestock sample.',
-    },
-    {
-        id: 3,
-        title: 'Sample Fertilizer',
-        description: 'This is a fertilizer item.',
-    },
-    { id: 4, title: 'Sample Machine', description: 'This is a machine.' },
-    { id: 5, title: 'Sample Product', description: 'This is a product.' },
-]);
+defineProps<Props>();
 
-function createItem() {
-    alert('Create new item modal');
-}
-
-function editItem(id: number) {
-    alert('Edit item: ' + id);
-}
-
-function deleteItem(id: number) {
-    items.value = items.value.filter((item) => item.id !== id);
-}
+const emit = defineEmits(['click']);
 </script>
 
 <template>
-    <div class="flex h-full flex-col p-4">
-        <!-- Header -->
-        <div class="mb-4 flex items-center justify-between">
-            <h1 class="text-2xl font-bold">Items</h1>
+    <button
+        raised
+        @click="emit('click')"
+        class="group w-full overflow-hidden rounded-xl bg-white text-left shadow-md transition-all duration-300 hover:shadow-xl"
+    >
+        <!-- Top Section - Image and Title -->
+        <div
+            class="relative flex items-center gap-6 border-b border-gray-300 bg-gradient-to-br from-gray-100 to-gray-200 p-6"
+        >
+            <!-- Image -->
+            <div class="flex-shrink-0">
+                <img
+                    v-if="image"
+                    :src="image"
+                    :alt="title"
+                    class="h-24 w-24 object-contain"
+                />
+                <div v-else class="text-6xl">🐾</div>
+            </div>
 
-            <button
-                @click="createItem"
-                class="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-            >
-                + Add New
-            </button>
+            <!-- Title and Total -->
+            <div class="flex-1">
+                <h3 class="mb-1 text-3xl font-bold text-gray-900">
+                    {{ title }}
+                </h3>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-5xl font-bold text-gray-900">{{
+                        total
+                    }}</span>
+                    <span class="text-lg text-gray-600">Total Animals</span>
+                </div>
+            </div>
+
+            <!-- Arrow -->
+            <div class="flex-shrink-0">
+                <svg
+                    class="h-8 w-8 text-gray-400 transition-all group-hover:translate-x-2 group-hover:text-blue-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 5l7 7-7 7"
+                    />
+                </svg>
+            </div>
         </div>
 
-        <!-- Scrollable Content -->
-        <div class="flex-1 overflow-y-auto pr-2">
-            <!-- Vertical Card List (1 Column Only) -->
-            <div class="flex flex-col gap-4">
-                <div
-                    v-for="item in items"
-                    :key="item.id"
-                    class="rounded-xl border bg-white p-4 shadow-sm transition duration-300 ease-in-out"
-                >
-                    <h2 class="text-lg font-semibold">{{ item.title }}</h2>
-                    <p class="mt-1 text-sm text-gray-600">
-                        {{ item.description }}
-                    </p>
+        <!-- Bottom Section - Details/Stats -->
+        <div class="p-6">
+            <div class="flex items-center justify-around">
+                <!-- Males -->
+                <div v-if="males" class="text-center">
+                    <div class="mb-1 text-2xl font-bold text-gray-900">
+                        {{ males }}
+                    </div>
+                    <div class="text-sm tracking-wide text-gray-500 uppercase">
+                        Males
+                    </div>
+                </div>
 
-                    <div class="mt-4 flex justify-end gap-2">
-                        <button
-                            @click="editItem(item.id)"
-                            class="rounded bg-yellow-500 px-3 py-1 text-sm text-white hover:bg-yellow-600"
-                        >
-                            Edit
-                        </button>
+                <!-- Females -->
+                <div v-if="females" class="text-center">
+                    <div class="mb-1 text-2xl font-bold text-gray-900">
+                        {{ females }}
+                    </div>
+                    <div class="text-sm tracking-wide text-gray-500 uppercase">
+                        Females
+                    </div>
+                </div>
 
-                        <button
-                            @click="deleteItem(item.id)"
-                            class="rounded bg-red-600 px-3 py-1 text-sm text-white hover:bg-red-700"
-                        >
-                            Delete
-                        </button>
+                <!-- Juvenile -->
+                <div v-if="juvenile" class="text-center">
+                    <div class="mb-1 text-2xl font-bold text-gray-900">
+                        {{ juvenile }}
+                    </div>
+                    <div class="text-sm tracking-wide text-gray-500 uppercase">
+                        Juvenile
+                    </div>
+                </div>
+
+                <!-- Adult -->
+                <div v-if="adult" class="text-center">
+                    <div class="mb-1 text-2xl font-bold text-gray-900">
+                        {{ adult }}
+                    </div>
+                    <div class="text-sm tracking-wide text-gray-500 uppercase">
+                        Adult
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </button>
 </template>

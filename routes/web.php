@@ -46,7 +46,15 @@ Route::get('harvest-records', function () {
 
 Route::get('livestock-list', function () {
     return Inertia::render('livestock/LivestockList');
-})->middleware(['auth'])->name('livestock');
+})->middleware(['auth'])->name('livestock.list');
+
+Route::get('livestock-list/{species}', function (string $species) {
+    // Convert slug to PascalCase (e.g., "saltwater-fish" -> "SaltwaterFish")
+    $pageName = str_replace(' ', '', ucwords(str_replace('-', ' ', $species)));
+    return Inertia::render('livestock/livestockSpecies/' . $pageName, [
+        'species' => $species,
+    ]);
+})->middleware(['auth'])->name('livestock.species');
 
 Route::get('livestock-schedule', function () {
     return Inertia::render('livestock/LivestockSchedule');
@@ -59,6 +67,8 @@ Route::get('health-records', function () {
 Route::get('breeding-and-production', function () {
     return Inertia::render('livestock/BreedingAndProduction');
 })->middleware(['auth'])->name('livestock');
+
+
 
 Route::get('all-products', function () {
     return Inertia::render('market/AllProducts');

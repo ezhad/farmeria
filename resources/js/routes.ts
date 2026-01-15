@@ -7,6 +7,8 @@ export const cropSchedule = () => '/crop-schedule';
 export const fertilizerAndWatering = () => '/fertilizer-and-watering';
 export const harvestRecords = () => '/harvest-records';
 export const livestockList = () => '/livestock-list';
+export const livestockSpecies = (species: string) =>
+    `/livestock-list/${species.toLowerCase().replace(/\s+/g, '-')}`;
 export const livestockSchedule = () => '/livestock-schedule';
 export const healthRecords = () => '/health-records';
 export const breedingAndProduction = () => '/breeding-and-production';
